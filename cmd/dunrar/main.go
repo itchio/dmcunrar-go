@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"os"
@@ -9,7 +10,6 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/itchio/go-itchio/itchfs"
 	"github.com/itchio/headway/counter"
 	"github.com/itchio/headway/probar"
 	"github.com/itchio/headway/tracker"
@@ -43,10 +43,8 @@ func main() {
 	}
 	name := nameArgs[0]
 
-	eos.RegisterHandler(&itchfs.ItchFS{})
-
 	log.Printf("Opening file...")
-	f, err := eos.Open(name)
+	f, err := eos.Open(context.Background(), name)
 	must(err)
 	defer f.Close()
 
